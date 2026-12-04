@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="Formulir Presensi Kehadiran Mahasiswa Mata Kuliah Kewirausahaan." />
+  <title>Presensi Kewirausahaan — Formulir Kehadiran</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="public">
+  <main class="main main-narrow">
+    <section id="user-view" class="view-section active" aria-label="Formulir Presensi">
+      <!-- Overlay saat Absensi Ditutup oleh Admin -->
+      <div class="maintenance-overlay" id="closed-overlay" hidden role="status" aria-live="polite">
+        <div class="maint-card">
+          <div class="maint-top">
+            <div class="maint-logo-wrap">KW</div>
+            <div class="maint-studio">MATA KULIAH KEWIRAUSAHAAN</div>
+            <div class="maint-app">Presensi Digital</div>
+            <div class="maint-tool" aria-hidden="true"><i class="fa-solid fa-lock"></i></div>
+            <span class="maint-badge"><span class="maint-dot"></span> Presensi Ditutup</span>
+          </div>
+          <div class="maint-body">
+            <h1 id="closed-title" class="maint-title">Sesi Presensi Ditutup</h1>
+            <p id="closed-message" class="maint-msg">Sesi presensi saat ini telah ditutup oleh admin. Silakan hubungi pengurus kelas jika ada kendala.</p>
+            <div class="maint-divider"></div>
+            <div class="maint-actions">
+              <button type="button" id="closed-check-btn" class="maint-btn">
+                <i class="fa-solid fa-rotate"></i> Periksa Kembali
+              </button>
+              <span id="closed-check-status" class="maint-status">Halaman akan otomatis terbuka setelah absensi dibuka kembali.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topbar + Jam Digital Emerald -->
+      <header class="topbar" id="beranda">
+        <a class="brand" href="#beranda" aria-label="Presensi Kewirausahaan">
+          <div class="brand-logo">KW</div>
+          <div>
+            <div class="eyebrow">MATA KULIAH KEWIRAUSAHAAN</div>
+            <h1>Presensi Digital</h1>
+            <p class="subtitle">Formulir kehadiran mahasiswa Semester Gasal 2026/2027 Paket Y.</p>
+          </div>
+        </a>
+        <div class="topbar-right">
+          <div class="clock" aria-label="Waktu dan tanggal Indonesia">
+            <div class="clock-icon-box">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span class="clock-dot" aria-hidden="true"></span>
+            </div>
+            <div class="clock-info">
+              <time class="clock-time" id="site-time">00:00:00</time>
+              <div class="clock-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time id="site-date">Jumat, 4 Desember 2026</time></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Layar Verifikasi 4 Digit Terakhir NPM -->
+      <section id="verify-view" class="verify-wrapper" aria-label="Verifikasi 4 Digit Terakhir NPM">
+        <div class="verify-card" id="verify-card">
+          <div class="verify-handle" aria-hidden="true"></div>
+          <h2 class="verify-title" id="verify-title">Verifikasi 4 Digit NPM</h2>
+          <p class="verify-sub" id="verify-sub">Masukkan 4 digit terakhir NPM Anda untuk membuka formulir presensi.</p>
+
+          <form id="verify-form" novalidate>
+            <div class="otp-stage">
+              <div class="pin-boxes" id="pin-boxes">
+                <input type="text" inputmode="numeric" maxlength="1" class="pin-box" data-pin-idx="0" aria-label="Digit 1" autocomplete="off" />
+                <input type="text" inputmode="numeric" maxlength="1" class="pin-box" data-pin-idx="1" aria-label="Digit 2" autocomplete="off" />
+                <input type="text" inputmode="numeric" maxlength="1" class="pin-box" data-pin-idx="2" aria-label="Digit 3" autocomplete="off" />
+                <input type="text" inputmode="numeric" maxlength="1" class="pin-box" data-pin-idx="3" aria-label="Digit 4" autocomplete="off" />
+              </div>
+
+              <div class="otp-morph-box" id="otp-morph-box" aria-hidden="true">
+                <svg class="otp-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="verify-error" id="verify-error" role="alert"></div>
+
+            <p class="verify-foot">
+              Salah ketik angka?
+              <button type="button" class="verify-reset-link" id="verify-clear-btn">Ulangi</button>
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Konten Formulir (Terbuka Setelah Verifikasi 4 Digit NPM) -->
+      <div id="presensi-content" hidden>
+        <div class="verified-bar">
+          <div class="verified-user">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span id="verified-user-label">Terverifikasi</span>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="change-student-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Ganti NPM
+          </button>
+        </div>
+
+        <!-- Hero Banner Emerald -->
+        <section class="hero">
+          <h2>Formulir Kehadiran Kelas</h2>
+          <p>Cari nama atau NPM Anda, pilih pertemuan dan status kehadiran, lalu kirim presensi.</p>
+          <span class="hero-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sesi Presensi Aktif</span>
+        </section>
+
+        <!-- Form Card -->
+        <form id="presensi-form" class="panel-surface" novalidate>
+        <!-- Step 1: Identitas Mahasiswa -->
+        <section class="form-step" id="step-student">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <label class="step-title" for="student-select">Identitas Mahasiswa<span class="req-star">*</span></label>
+          </div>
+          <p class="field-hint">Ketik sebagian nama atau angka terakhir NPM untuk menyaring daftar secara instan.</p>
+          <div class="search-field">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="student-search" placeholder="Cari Nama Anda atau NPM Anda" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <select id="student-select" required>
+              <option value="">-- Pilih NPM &amp; Nama Anda --</option>
+            </select>
+          </div>
+          <div id="selected-student-info" class="selected-student-pill" hidden>
+            <span class="student-avatar" id="selected-student-avatar">RM</span>
+            <span class="student-identity-text" id="selected-student-text"></span>
+          </div>
+          <div class="error-msg">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>Silakan pilih NPM dan nama Anda terlebih dahulu.</span>
+          </div>
+        </section>
+
+        <!-- Step 2: Jadwal & Pertemuan -->
+        <section class="form-step" id="step-date">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <span class="step-title">Jadwal &amp; Pertemuan<span class="req-star">*</span></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="tanggal-input">Tanggal Presensi *</label>
+              <div class="date-input-group">
+                <input type="date" id="tanggal-input" required />
+                <button type="button" id="today-btn" class="btn-today">Hari Ini</button>
+              </div>
+            </div>
+            <div class="form-group flex-1">
+              <label for="matkul-input">Mata Kuliah</label>
+              <input type="text" id="matkul-input" value="Kewirausahaan" readonly />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pertemuan-select">Pertemuan (Semester Gasal 2026/2027 Paket Y) *</label>
+            <select id="pertemuan-select" required>
+              <option value="">-- Pilih Pertemuan --</option>
+            </select>
+          </div>
+          <div class="error-msg">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>Tanggal dan pertemuan wajib dipilih.</span>
+          </div>
+        </section>
+
+        <!-- Step 3: Status Kehadiran -->
+        <section class="form-step" id="step-status">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <span class="step-title">Status Kehadiran<span class="req-star">*</span></span>
+          </div>
+          <div class="status-grid" role="radiogroup" aria-label="Status Kehadiran">
+            <label class="status-tile is-hadir">
+              <input type="radio" name="status" value="Hadir" />
+              <span class="tile-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <span class="tile-info">
+                <span class="tile-title">Hadir</span>
+                <span class="tile-sub">Mengikuti perkuliahan</span>
+              </span>
+            </label>
+            <label class="status-tile is-izin">
+              <input type="radio" name="status" value="Izin" />
+              <span class="tile-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+              <span class="tile-info">
+                <span class="tile-title">Izin</span>
+                <span class="tile-sub">Berhalangan dengan izin</span>
+              </span>
+            </label>
+            <label class="status-tile is-sakit">
+              <input type="radio" name="status" value="Sakit" />
+              <span class="tile-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+              <span class="tile-info">
+                <span class="tile-title">Sakit</span>
+                <span class="tile-sub">Kondisi kurang sehat</span>
+              </span>
+            </label>
+            <label class="status-tile is-alpa">
+              <input type="radio" name="status" value="Alpa" />
+              <span class="tile-icon" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
+              <span class="tile-info">
+                <span class="tile-title">Alpa</span>
+                <span class="tile-sub">Tanpa keterangan</span>
+              </span>
+            </label>
+          </div>
+          <div class="error-msg">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>Pilih salah satu status kehadiran.</span>
+          </div>
+        </section>
+
+        <!-- Step 4: Keterangan Izin -->
+        <section class="form-step" id="step-note">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <label class="step-title" for="catatan-input">Keterangan Izin<span class="req-star" id="note-req-star" hidden>*</span></label>
+          </div>
+          <p class="field-hint">Wajib diisi apabila Anda memilih status <strong>Izin</strong>.</p>
+          <div class="form-group">
+            <input type="text" id="catatan-input" placeholder="Isi alasan izin Anda..." />
+          </div>
+          <div class="error-msg">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>Keterangan izin wajib diisi jika Anda memilih status Izin.</span>
+          </div>
+        </section>
+
+        <div class="form-footer-bar">
+          <button type="button" class="btn-outline" id="clear-form-btn">
+            <i class="fa-solid fa-rotate-left"></i> Bersihkan Form
+          </button>
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Presensi
+          </button>
+        </div>
+      </form>
+
+      <!-- Konfirmasi Terkirim -->
+      <section class="panel-surface submitted-card" id="submitted-view" hidden>
+        <div class="success-badge-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+        <h2 class="submitted-title">Presensi Berhasil Dikirim</h2>
+        <p class="submitted-sub">Terima kasih, data kehadiran Anda telah tercatat.</p>
+        <div class="submitted-summary" id="submitted-summary"></div>
+        <button type="button" class="btn-primary" id="submit-another-btn">
+          <i class="fa-solid fa-plus"></i> Isi Presensi Lagi
+        </button>
+      </section>
+      </div>
+
+      <footer class="page-footer">
+        &copy; <span id="current-year">2026</span> Presensi Kewirausahaan — Formulir Presensi Mahasiswa
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast-message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
