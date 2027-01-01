@@ -33,7 +33,7 @@ const STUDENTS = [
   { npm: '202443501330', nama: 'Shelvy Aulia Agustin' },
   { npm: '202443501331', nama: 'Rhifad Sungkar' },
   { npm: '202443502247', nama: 'Rizal Fauzi' },
-  { npm: '202443501097', nama: 'Marceleno Tanjung' },
+  { npm: '202443501079', nama: 'Marceleno Tanjung' },
   { npm: '202443501188', nama: 'Angga Restu Adi' },
   { npm: '202443501246', nama: 'Muhammad Basuni Akbar' },
   { npm: '202443501209', nama: 'Angga Nugraha' },
